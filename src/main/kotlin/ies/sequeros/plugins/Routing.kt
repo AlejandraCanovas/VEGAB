@@ -24,7 +24,7 @@ fun Application.configureRouting() {
                 call.respondText("¡La API está funcionando correctamente!", ContentType.Text.Plain)
             }
         }
-        route("/api") {  // o la ruta base que uses
+        route("/") {  // o la ruta base que uses
             configureCategoriasRoutes()
             configureProductosRoutes()
         }

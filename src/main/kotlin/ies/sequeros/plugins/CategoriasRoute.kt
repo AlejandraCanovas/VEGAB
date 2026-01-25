@@ -4,7 +4,6 @@ import ies.sequeros.application.categorias.AddCategoriaCommand
 import ies.sequeros.application.categorias.UpdateCategoriaCommand
 import ies.sequeros.application.categorias.usecases.*
 import io.ktor.http.*
-import io.ktor.server.application.*
 import io.ktor.server.plugins.BadRequestException
 import io.ktor.server.plugins.NotFoundException
 import io.ktor.server.request.*

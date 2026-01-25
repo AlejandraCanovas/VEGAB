@@ -29,22 +29,30 @@ application {
 }
 
 dependencies {
-    implementation(libs.ktor.server.content.negotiation)
-    implementation(libs.ktor.server.core)
-    implementation(libs.ktor.serialization.kotlinx.json)
-    implementation(libs.ktor.server.host.common)
-    implementation(libs.ktor.server.status.pages)
-    implementation(libs.ktor.server.netty)
-    implementation(libs.logback.classic)
-    implementation(libs.ktor.server.config.yaml)
-    testImplementation(libs.ktor.server.test.host)
-    testImplementation(libs.kotlin.test.junit)
+    dependencies {
+        // Ktor Server - VERSIONES EXPLÍCITAS
+        implementation("io.ktor:ktor-server-core-jvm:2.3.7")
+        implementation("io.ktor:ktor-server-netty-jvm:2.3.7")
+        implementation("io.ktor:ktor-server-content-negotiation-jvm:2.3.7")
+        implementation("io.ktor:ktor-serialization-kotlinx-json-jvm:2.3.7")
+        implementation("io.ktor:ktor-server-status-pages-jvm:2.3.7")
+        implementation("io.ktor:ktor-server-config-yaml:2.3.7")
 
-    implementation("io.insert-koin:koin-ktor:3.5.6")
-    implementation("io.insert-koin:koin-logger-slf4j:3.5.6")
+        // Logging
+        implementation("ch.qos.logback:logback-classic:1.4.14")
 
-    implementation("org.hibernate.orm:hibernate-core:6.4.4.Final")
-    implementation("org.hibernate.orm:hibernate-hikaricp:6.4.4.Final")
-    implementation("jakarta.persistence:jakarta.persistence-api:3.1.0")
-    implementation("org.postgresql:postgresql:42.7.3")
+        // Testing
+        testImplementation("io.ktor:ktor-server-test-host-jvm:2.3.7")
+        testImplementation("org.jetbrains.kotlin:kotlin-test-junit:1.9.22")
+
+        // Koin (Inyección de dependencias)
+        implementation("io.insert-koin:koin-ktor:3.5.6")
+        implementation("io.insert-koin:koin-logger-slf4j:3.5.6")
+
+        // Hibernate & Database
+        implementation("org.hibernate.orm:hibernate-core:6.4.4.Final")
+        implementation("org.hibernate.orm:hibernate-hikaricp:6.4.4.Final")
+        implementation("jakarta.persistence:jakarta.persistence-api:3.1.0")
+        implementation("org.postgresql:postgresql:42.7.3")
+    }
 }
