@@ -9,6 +9,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import ies.sequeros.ui.viewmodel.CategoriaViewModel
+import ies.sequeros.domain.models.Categoria
 
 @Composable
 fun CategoriaScreen(
@@ -26,7 +27,7 @@ fun CategoriaScreen(
                 style = MaterialTheme.typography.headlineMedium,
                 modifier = Modifier.padding(bottom = 16.dp)
             )
-            
+
             if (viewModel.isLoading) {
                 CircularProgressIndicator(modifier = Modifier.align(androidx.compose.ui.Alignment.CenterHorizontally))
             } else if (viewModel.error != null) {
@@ -56,7 +57,7 @@ fun CategoriaScreen(
 
 @Composable
 private fun CategoriaItem(
-    categoria: ies.sequeros.domain.models.Categoria,
+    categoria: Categoria,
     onNavigate: () -> Unit
 ) {
     Card(

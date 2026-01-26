@@ -18,11 +18,11 @@ class MainActivity : ComponentActivity() {
             MaterialTheme {
                 Surface {
                     val navController = rememberNavController()
-                    
+
                     // Crear ViewModels
                     val categoriaViewModel = remember { CategoriaViewModel() }
                     val productoViewModel = remember { ProductoViewModel() }
-                    
+
                     // Configurar navegación
                     NavGraph(
                         navController = navController,
